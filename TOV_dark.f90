@@ -790,9 +790,9 @@ subroutine SolveTOV_dark_lsoda(h, p1_data, p2_data, e1_data, e2_data, ec1, ec2, 
     end if
     
     ! if (present(yR)) then
-        do i=1, size(r_array)
-            write(99, *) e1_array(i), p1_array(i), e2_array(i), p2_array(i), r_array(i), m1_array(i), m2_array(i)
-        end do
+        ! do i=1, size(r_array)
+        !     write(99, *) e1_array(i), p1_array(i), e2_array(i), p2_array(i), r_array(i), m1_array(i), m2_array(i)
+        ! end do
     ! end if
 
     !Non Radial Modes---------------------------------------------------------------------------------------------------------
