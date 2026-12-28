@@ -67,7 +67,7 @@ program Nonradial_modes
 
 ! Finding if directory EOS exists, making output directory DATA_MR, and making input and output filenames (with path) with the output filenames ending with mass of DM particle. 
 
-    call make_filename(filename,'','','','EOS', 'DDATA_'//ID_mass(1:len_trim(ID_mass))//'_GeV', &
+    call make_filename(filename,'','','','EOS', 'DATA_'//ID_mass(1:len_trim(ID_mass))//'_GeV', &
                         '_MR', input_filename, output_filename)
     
 !-------------------------------------------------------------------------------------------------------------------------------
@@ -120,7 +120,7 @@ program Nonradial_modes
         end if
     end do
     
-    end1   = start1+1!size(e1_data)
+    end1   = size(e1_data)
 
 !-----------------------------------------------------------------------------------------------------------------------------
     
@@ -137,9 +137,9 @@ program Nonradial_modes
     ! cs_vals  = [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50]
     ! cv_vals  = [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50]
 
-    DM_fracs = [0.00_DBPR]
-    cs_vals  = [0]
-    cv_vals  = [0]
+    DM_fracs = [0.05_DBPR]
+    cs_vals  = [0,2]
+    cv_vals  = [0,2]
 
 
     !$OMP PARALLEL DO DEFAULT(PRIVATE) COLLAPSE(3) SHARED(filename, DM_mass, ID_mass, DM_fracs, cs_vals, cv_vals, &
@@ -157,7 +157,7 @@ program Nonradial_modes
         write(ID_cs, '(i3.3)') cs_vals(cs)
         write(ID_cv, '(i3.3)') cv_vals(cv)
 
-        call make_filename(filename, ID_frac, ID_cs, ID_cv, 'EOS', 'DDATA_'//ID_mass(1:len_trim(ID_mass))//'_GeV', &
+        call make_filename(filename, ID_frac, ID_cs, ID_cv, 'EOS', 'DATA_'//ID_mass(1:len_trim(ID_mass))//'_GeV', &
                     '_data', input_filename, output_filename)
             
         call make_dark_eos(500000, 100.0_DBPR, DM_mass*1000, real(cs_vals(cs)/1000.0, kind=8), &

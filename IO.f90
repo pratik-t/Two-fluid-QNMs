@@ -240,7 +240,7 @@ subroutine make_filename(fn, ID1, ID2, ID3, dir_in, dir_out, out_text, input_fn,
     logical :: exists
     character(len=128) :: in_path, out_path
     
-    INQUIRE( FILE = 'DATA\'//dir_in(1:len_trim(dir_in))//'/.', EXIST = exists )
+    INQUIRE( FILE = 'DATA/'//dir_in(1:len_trim(dir_in))//'/.', EXIST = exists )
     if (exists .eqv. .true.) then
         in_path = dir_in(1:len_trim(dir_in))
     else 
@@ -248,17 +248,17 @@ subroutine make_filename(fn, ID1, ID2, ID3, dir_in, dir_out, out_text, input_fn,
                 " are present in the 'DATA' directory"
         stop
     end if
-    input_fn = 'DATA\'//in_path(1:len_trim(in_path))//'\'//fn(1:len_trim(fn))
+    input_fn = 'DATA/'//in_path(1:len_trim(in_path))//'/'//fn(1:len_trim(fn))
 
     ! Making directory DATA if it doesn't exist, and specifying the out_path to it where the data will be stored.
 
-    INQUIRE( FILE = 'DATA\'//dir_out(1:len_trim(dir_out))//'\.', EXIST = exists )
+    INQUIRE( FILE = 'DATA/'//dir_out(1:len_trim(dir_out))//'/.', EXIST = exists )
     if (exists .eqv. .false.) then
-        call system("mkdir "//'DATA\'//dir_out(1:len_trim(dir_out)))
+        call system("mkdir "//'DATA/'//dir_out(1:len_trim(dir_out)))
     end if
-    out_path = dir_out(1:len_trim(dir_out))//'\'
+    out_path = dir_out(1:len_trim(dir_out))//'/'
 
-    output_fn = 'DATA\'//out_path(1:len_trim(out_path))//fn(1:len_trim(fn)-4)//&
+    output_fn = 'DATA/'//out_path(1:len_trim(out_path))//fn(1:len_trim(fn)-4)//&
             '_'//ID1(1:len_trim(ID1))//'_'//ID2(1:len_trim(ID2))//'_'//ID3(1:len_trim(ID3))//out_text(1:len_trim(out_text))//'.dat'
 
 end subroutine make_filename
